@@ -2,6 +2,7 @@ package com.yifeng.yfshop.service.sso.service.impl;
 
 import com.yifeng.yfshop.common.domain.TbSysUser;
 import com.yifeng.yfshop.common.dto.utils.MapperUtils;
+import com.yifeng.yfshop.common.dto.utils.PasswordUtils;
 import com.yifeng.yfshop.service.sso.mapper.TbSysUserMapper;
 import com.yifeng.yfshop.service.sso.service.LoginService;
 import com.yifeng.yfshop.service.sso.service.consumer.RedisCacheService;
@@ -9,8 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.DigestUtils;
-import tk.mybatis.mapper.entity.Example;
+tk.mybatis.mapper.entity.Example;
 
 @Service
 public class LoginServiceImpl implements LoginService {
@@ -34,8 +34,7 @@ public class LoginServiceImpl implements LoginService {
             example.createCriteria().andEqualTo("loginCode", loginCode);
 
             tbSysUser = tbSysUserMapper.selectOneByExample(example);
-            String password = DigestUtils.md5DigestAsHex(plantPassword.getBytes());
-            if (tbSysUser != null && password.equals(tbSysUser.getPassword())) {
+            if (tbSysUser != null && PasswordUtils.matchesDoubleSaltPassword(plantPassword, tbSysUser.getPassword())) {
                 try {
                     redisService.put(loginCode, MapperUtils.obj2json(tbSysUser), 60 * 60 * 24);
                     System.out.println("redis 保存");

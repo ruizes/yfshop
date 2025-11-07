@@ -40,6 +40,9 @@
         <jackson.version>2.9.6</jackson.version>
         <feign-form.version>3.3.0</feign-form.version>
         <swagger2.version>2.8.0</swagger2.version>
+        <spring-security.version>5.0.6.RELEASE</spring-security.version>
+        <redisson.version>3.11.1</redisson.version>
+        <spring-boot-amqp.version>2.0.3.RELEASE</spring-boot-amqp.version>
     </properties>
 
     <dependencyManagement>
@@ -157,6 +160,29 @@
             </dependency>
             <!-- Swagger2 End -->
 
+            <!-- Spring Security Begin -->
+            <dependency>
+                <groupId>org.springframework.security</groupId>
+                <artifactId>spring-security-crypto</artifactId>
+                <version>${spring-security.version}</version>
+            </dependency>
+            <!-- Spring Security End -->
+
+            <!-- Redisson Begin -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+            <!-- Redisson End -->
+
+            <!-- RabbitMQ Begin -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-amqp</artifactId>
+                <version>${spring-boot-amqp.version}</version>
+            </dependency>
+            <!-- RabbitMQ End -->
 
         </dependencies>
     </dependencyManagement>
