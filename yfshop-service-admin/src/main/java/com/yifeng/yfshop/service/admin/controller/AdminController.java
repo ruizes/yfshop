@@ -5,12 +5,13 @@ import com.google.common.collect.Lists;
 import com.yifeng.yfshop.common.domain.TbSysUser;
 import com.yifeng.yfshop.common.dto.BaseResult;
 import com.yifeng.yfshop.common.dto.utils.MapperUtils;
+import com.yifeng.yfshop.common.dto.utils.PasswordUtils;
 import com.yifeng.yfshop.service.admin.service.AdminService;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -55,8 +56,13 @@ public class AdminController {
         }
 
         if (tbSysUser != null) {
-            // 密码加密
-            String password = DigestUtils.md5DigestAsHex(tbSysUser.getPassword().getBytes());
+            // 密码强度校验
+            PasswordUtils.PasswordStrength strength = PasswordUtils.checkPasswordStrength(tbSysUser.getPassword());
+            tbSysUser.setPwdSecurityLevel((short) strength.getLevel());
+            tbSysUser.setPwdUpdateDate(new Date());
+
+            // 密码加密 - 使用BCrypt双重加盐加密
+            String password = PasswordUtils.encodeDoubleSaltPassword(tbSysUser.getPassword());
             tbSysUser.setPassword(password);
 
             // 新增用户
